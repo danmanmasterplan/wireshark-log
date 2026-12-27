@@ -11,7 +11,16 @@ In this log we see my computer communicating with a outside device called eacAUT
 <img width="949" height="85" alt="logscroll" src="https://github.com/user-attachments/assets/db3e2b0c-d38b-47ee-9929-d79c80759ec1" />
 
 
-in this next log we see a ARP broadcast from a TuyaSmart device, asking for the location/ MAC address for 192.168.5.X and is asking to send the response to 192.168. 5.XX which is the smart device itself. Tuya smart also known as tuyainc  is a company responsible for making the software for many IOT devices like smart switches, bulbs and alexa. So this means that 192.168.5.X is some sort of smart device likely a switch or smart Amazon device. 
+In this next log we see a ARP broadcast from a TuyaSmart device, asking for the location/ MAC address for 192.168.5.X and is asking to send the response to 192.168. 5.XX which is the smart device itself. Tuya smart also known as tuyainc  is a company responsible for making the software for many IOT devices like smart switches, bulbs and alexa. So this means that 192.168.5.X is some sort of smart device likely a switch or smart Amazon device. 
 
 
 <img width="771" height="394" alt="image" src="https://github.com/user-attachments/assets/c6bea723-6939-4cf3-89ef-b53cb1fcab6b" />
+
+Now if we filter the logs to capture only the ones for the current stream index( stream index 5). that same source IP address continues to send UDP to a broadcast address until it gives up at packet number 502. So, from this I can make a conclusion. since the device never received the response it was looking for,and by the fact that the smart device never got a answer to its broadcast even after further searching via the devices MAC address. It seems to me that the device gave up after its last attempt.
+<img width="852" height="334" alt="image" src="https://github.com/user-attachments/assets/6b74bf3e-90e8-4aa4-b1aa-e0e1fc65947c" />
+
+Next we will take a look at another log were one host device repeatedly tries to make a connection to a external network device but fails.
+<img width="935" height="570" alt="image" src="https://github.com/user-attachments/assets/ef02a2d7-5fa4-439b-bb27-95efe9219357" />
+
+
+
